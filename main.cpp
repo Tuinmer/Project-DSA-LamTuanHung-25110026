@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
-#define MAXCOUNT 100
+#include <algorithm>
+#include <string>
+#define MAXCOUNT 200000
 using namespace std;
 typedef struct {
     int data[MAXCOUNT];
@@ -12,10 +14,62 @@ typedef struct {
     int data[MAXCOUNT];
     int top;
 }Stack;
+typedef struct {
+    int n;
+    vector<vector<int>> adj;
+    vector<int> indeg;
+}Graph;
+struct CycleError {
+    string message;
+};
+
+void initQueue(Queue* q);
+void initStack(Stack* s);
+bool isFullQueue(Queue* q);
+bool isEmptyQueue(Queue* q);
+bool enqueue(Queue* q, int value);
+bool dequeue(Queue* q, int* outValue);
+vector<int> kahn(const Graph& g);
+void addEdge(Graph& g, int src, int dest);
+Graph readGraph(istream& in);
+void dfsVisit(int u, const Graph& g, vector<int>& state,vector<int>& order, bool& hasCycle);
+vector<int> dfsTopo(const Graph& g);
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    Graph g = readGraph(cin);
+
+    // ---- Kahn ----
+    try {
+        vector<int> order = kahn(g);
+        cout << "Kahn: [";
+        for (size_t i = 0; i < order.size(); ++i)
+            cout << order[i] << (i + 1 < order.size() ? ", " : "");
+        cout << "]\n";
+    }
+    catch (const CycleError& e) {
+        cout << "Kahn ERROR: " << e.message << "\n";
+    }
+
+    // ---- DFS ----
+    try {
+        vector<int> order = dfsTopo(g);
+        cout << "DFS:  [";
+        for (size_t i = 0; i < order.size(); ++i)
+            cout << order[i] << (i + 1 < order.size() ? ", " : "");
+        cout << "]\n";
+    }
+    catch (const CycleError& e) {
+        cout << "DFS  ERROR: " << e.message << "\n";
+    }
+
+    return 0;
+}
 void initQueue(Queue* q)
 {
     q->front = 0;
-    q->rear = -1;
+    q->rear = 0;
     q->count = 0;
 }
 void initStack(Stack* s)
@@ -37,71 +91,112 @@ bool enqueue(Queue* q, int value)
         cout << "Queue overflow";
         return false;
     }
-    q->data[q->rear] = value;          
+    q->data[q->rear] = value;
     q->rear = (q->rear + 1) % MAXCOUNT;
     q->count++;
     return true;
 }
-bool dequeue(Queue* q, int *outValue)
-{
-    if (isEmptyQueue(q))
-    {
-        cout << "Stack underflow";
-        return false;
-    }
-    *outValue = q->data[((q->front)++) % MAXCOUNT];
-    return true;
-}
-bool isFullStack(Stack* s)
-{
-    return s->top == MAXCOUNT - 1;
-}
-bool isEmptyStack(Stack* s)
-{
-    return s->top == -1;
-}
-bool pushStack(Stack* s, int value)
-{
-    if (isFullStack(s))
-    {
-        cout << "Stack overflow";
-        return false;
-    }
-    s->data[++(s->top)] = value;
-    return true;
-}
-bool popStack(Stack* s, int* outvalue)
-{
-    if (isEmptyStack(s))
-    {
-        cout << "Stack underflow";
-        return false;
-    }
-    *outvalue = s->data[(s->top)--];
-    return true;
-}
-bool peapStack(Stack* s, int* outvalue)
-{
-    if (isEmptyStack(s))
-    {
-        cout << "Stack underflow";
-        return false;
-    }
-    *outvalue = s->data[s->top];
-    return true;
-}
-bool peapQueue(Queue* q, int* outvalue)
+bool dequeue(Queue* q, int* outValue)
 {
     if (isEmptyQueue(q))
     {
         cout << "Queue underflow";
         return false;
     }
-    *outvalue = q->data[q->front];
+    *outValue = q->data[q->front];
+    q->front = (q->front + 1) % MAXCOUNT;
+    q->count--;
     return true;
 }
-vector<int> kahn
-int main()
+void addEdge(Graph& g, int src, int dest)
 {
-
+    g.adj[src].push_back(dest);  
+    g.indeg[dest]++;              
 }
+//KAHN ALGORITHM (DFS INDEGREE COUNTING)
+vector<int> kahn(const Graph& g)
+{
+    vector<int> order;
+    vector<int> indeg = g.indeg;
+    Queue q;
+    initQueue(&q);
+    for (int i = 0;i < g.n;i++)
+    {
+        if (g.indeg[i] == 0)
+        {
+            enqueue(&q, g.n);
+        }
+    }
+    while (!isEmptyQueue(&q))
+    {
+        int n;
+        dequeue(&q, &n);
+        order.push_back(n);
+        for (int v : g.adj[n])
+        {
+            indeg[v]--;
+            if (indeg[v] == 0)
+            {
+                enqueue(&q, v);
+            }
+        }
+    }
+    if (order.size() != g.n)
+    {
+        throw CycleError{ "Error cycle detected, topological sort impossible" };
+    }
+    return order;
+}
+
+Graph readGraph(istream& in) {
+    Graph g;
+    int n, m;
+    if (!(in >> n >> m)) {
+        g.n = 0;
+        return g;
+    }
+    g.n = n;
+    g.adj.assign(n, {});
+    g.indeg.assign(n, 0);
+    for (int i = 0; i < m; ++i) {
+        int u, v;
+        in >> u >> v;
+        addEdge(g, u, v);
+    }
+    return g;
+} //AI
+
+//DFS
+void dfsUtil(int u, const Graph& g, vector<int>& state, vector<int>& order, bool& hasCycle)
+{
+    state[u] = 1;    //state: 1:is visiting     0:hasn't visited      2:Finish visiting, ignore
+    for (int v : g.adj[u])
+    {
+        if (state[v] == 0)
+        {
+            dfsUtil(v, g, state, order, hasCycle);
+        }
+        else if (state[v] == 1)
+        {
+            hasCycle = true;
+        }
+    }
+    state[u] = 2;
+    order.push_back(u);
+}
+vector<int> dfsTopo(const Graph& g)
+{
+    vector<int> state(g.n, 0);       
+    vector<int> finishOrder;
+    finishOrder.reserve(g.n);
+    bool hasCycle = false;
+
+    for (int u = 0; u < g.n; ++u)
+        if (state[u] == 0)
+            dfsUtil(u, g, state, finishOrder, hasCycle);
+    if (hasCycle)
+        throw CycleError{"Cycle detected: topological sort impossible" };
+    reverse(finishOrder.begin(), finishOrder.end());
+    return finishOrder;
+}
+
