@@ -34,13 +34,14 @@ void addEdge(Graph& g, int src, int dest);
 Graph readGraph(istream& in);
 void dfsUtil(int u, const Graph& g, vector<int>& state,vector<int>& order, bool& hasCycle);
 vector<int> dfsTopo(const Graph& g);
-int main() {
+int main() 
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     Graph g = readGraph(cin);
 
-    // ---- Kahn ----
+    //  Kahn 
     try {
         vector<int> order = kahn(g);
         cout << "Kahn: [";
@@ -50,9 +51,7 @@ int main() {
     }
     catch (const CycleError& e) {
         cout << "Kahn ERROR: " << e.message << "\n";
-    }
-
-    // ---- DFS ----
+    //DFS
     try {
         vector<int> order = dfsTopo(g);
         cout << "DFS:  [";
@@ -63,8 +62,8 @@ int main() {
     catch (const CycleError& e) {
         cout << "DFS  ERROR: " << e.message << "\n";
     }
-
     return 0;
+    }
 }
 void initQueue(Queue* q)
 {
