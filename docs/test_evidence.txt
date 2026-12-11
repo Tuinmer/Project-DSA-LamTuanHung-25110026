@@ -1,0 +1,15 @@
+﻿=== Test 1: small (DAG) ===
+Kahn: [4, 5, 2, 0, 3, 1]
+DFS:  [5, 4, 2, 3, 1, 0]
+
+=== Test 2: cycle ===
+Kahn ERROR: Error cycle detected, topological sort impossible
+DFS  ERROR: Cycle detected: topological sort impossible
+
+=== Test 3: empty ===
+Kahn: []
+DFS:  []
+
+=== Test 4: single ===
+Kahn: [0]
+DFS:  [0]

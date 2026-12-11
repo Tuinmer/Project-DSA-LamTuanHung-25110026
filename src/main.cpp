@@ -35,6 +35,7 @@ Graph readGraph(istream& in);
 void dfsUtil(int u, const Graph& g, vector<int>& state,vector<int>& order, bool& hasCycle);
 vector<int> dfsTopo(const Graph& g);
 int main() {
+    int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
@@ -65,6 +66,7 @@ int main() {
     }
 
     return 0;
+}
 }
 void initQueue(Queue* q)
 {
@@ -164,7 +166,7 @@ Graph readGraph(istream& in) {
         addEdge(g, u, v);
     }
     return g;
-} //AI
+} //USED AI TO GENERATE 
 
 //DFS
 void dfsUtil(int u, const Graph& g, vector<int>& state, vector<int>& order, bool& hasCycle)
