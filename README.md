@@ -15,4 +15,4 @@ Task | File |
 | Implemented data structures (Graph, Queue) and Cycle Detection | [main.cpp](src/main.cpp) |
 | Described algorithms, complexity, and designed basic test cases | [docs/week1.md](docs/week1.md), [Test/](Test/) |
 
-*(How to run: `g++ -std=c++17 -O2 -o topo src/main.cpp src/kahn.cpp src/dfs.cpp` then run `Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
+*(How to run: `g++ -std=c++17 -O2 -Wall -Wextra -o topo src/main.cpp` then run `Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
