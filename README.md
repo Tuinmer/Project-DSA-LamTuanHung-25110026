@@ -10,8 +10,8 @@
 ### Week 1
 Task | File |
 |:--- | :--- |
-|Implemented Kahn's Algorithm (BFS + In-degree) | [kahn.cpp](src/kahn.cpp) |
-| Implemented DFS Algorithm (Finish-time ordering) | [dfs.cpp](src/dfs.cpp) |
+|Implemented Kahn's Algorithm (BFS + In-degree) | [main.cpp](src/main.cpp) |
+| Implemented DFS Algorithm (Finish-time ordering) | [main.cpp](src/main.cpp) |
 | Implemented data structures (Graph, Queue) and Cycle Detection | [main.cpp](src/main.cpp) |
 | Described algorithms, complexity, and designed basic test cases | [docs/week1.md](docs/week1.md), [Test/](Test/) |
 
