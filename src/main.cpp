@@ -38,9 +38,7 @@ int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
     Graph g = readGraph(cin);
-
     //  Kahn 
     try {
         vector<int> order = kahn(g);
@@ -51,6 +49,7 @@ int main()
     }
     catch (const CycleError& e) {
         cout << "Kahn ERROR: " << e.message << "\n";
+    }
     //DFS
     try {
         vector<int> order = dfsTopo(g);
@@ -112,41 +111,6 @@ void addEdge(Graph& g, int src, int dest)
     g.adj[src].push_back(dest);  
     g.indeg[dest]++;              
 }
-//KAHN ALGORITHM (BFS + INDEGREE COUNTING)
-vector<int> kahn(const Graph& g)
-{
-    vector<int> order;
-    vector<int> indeg = g.indeg;
-    Queue q;
-    initQueue(&q);
-    for (int i = 0;i < g.n;i++)
-    {
-        if (g.indeg[i] == 0)
-        {
-            enqueue(&q, i);
-        }
-    }
-    while (!isEmptyQueue(&q))
-    {
-        int n;
-        dequeue(&q, &n);
-        order.push_back(n);
-        for (int v : g.adj[n])
-        {
-            indeg[v]--;
-            if (indeg[v] == 0)
-            {
-                enqueue(&q, v);
-            }
-        }
-    }
-    if ((int)order.size() != g.n)
-    {
-        throw CycleError{ "Error cycle detected, topological sort impossible" };
-    }
-    return order;
-}
-
 Graph readGraph(istream& in) {
     Graph g;
     int n, m;
@@ -165,37 +129,4 @@ Graph readGraph(istream& in) {
     return g;
 } //USED AI TO GENERATE 
 
-//DFS
-void dfsUtil(int u, const Graph& g, vector<int>& state, vector<int>& order, bool& hasCycle)
-{
-    state[u] = 1;    //state: 1:is visiting     0:hasn't visited      2:Finish visiting, ignore
-    for (int v : g.adj[u])
-    {
-        if (state[v] == 0)
-        {
-            dfsUtil(v, g, state, order, hasCycle);
-        }
-        else if (state[v] == 1)
-        {
-            hasCycle = true;
-        }
-    }
-    state[u] = 2;
-    order.push_back(u);
-}
-vector<int> dfsTopo(const Graph& g)
-{
-    vector<int> state(g.n, 0);       
-    vector<int> finishOrder;
-    finishOrder.reserve(g.n);
-    bool hasCycle = false;
-
-    for (int u = 0; u < g.n; ++u)
-        if (state[u] == 0)
-            dfsUtil(u, g, state, finishOrder, hasCycle);
-    if (hasCycle)
-        throw CycleError{"Cycle detected: topological sort impossible" };
-    reverse(finishOrder.begin(), finishOrder.end());
-    return finishOrder;
-}
 
