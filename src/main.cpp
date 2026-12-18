@@ -61,7 +61,11 @@ int main() {
             {16, "Project 1"},
             {17, "Project 2 "}
     };
-    bool useNames = (g.showName == 1);
+    bool useNames = false;
+    if (g.showName ==1)
+    {
+        useNames = true;
+    }
     //kahn
     try {
         vector<int> order = kahn(g);
@@ -151,7 +155,7 @@ Graph readGraph(istream& in) {
 void printOrder(const string& title, const vector<int>& order, const unordered_map<int, string>& names, bool showName)
 {
     cout << title << "[";
-    for (int i = 0; i < order.size(); i++) {
+    for (long long unsigned int i = 0; i < order.size(); i++) {
         int id = order[i];
         if (showName && names.count(id))
             cout << names.at(id);
@@ -159,7 +163,7 @@ void printOrder(const string& title, const vector<int>& order, const unordered_m
             cout << id;
         if(i+1 < order.size())
         {
-            
+            cout<<", ";
         }
     }
     cout << "]\n";
