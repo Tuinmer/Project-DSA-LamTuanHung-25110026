@@ -2,6 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <string>
+#include <unordered_map>
 #define MAXCOUNT 200000
 using namespace std;
 typedef struct {
@@ -16,6 +17,7 @@ typedef struct {
 }Stack;
 typedef struct {
     int n;
+    int showName;
     vector<vector<int>> adj;
     vector<int> indeg;
 }Graph;
@@ -32,31 +34,46 @@ bool dequeue(Queue* q, int* outValue);
 vector<int> kahn(const Graph& g);
 void addEdge(Graph& g, int src, int dest);
 Graph readGraph(istream& in);
+void printOrder(const string& title, const vector<int>& order, const unordered_map<int,string>&name, bool showName);
 void dfsUtil(int u, const Graph& g, vector<int>& state,vector<int>& order, bool& hasCycle);
 vector<int> dfsTopo(const Graph& g);
-int main() 
-{
+int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     Graph g = readGraph(cin);
-    //  Kahn 
+    unordered_map<int, string> courseNames = {
+            {0,  "Discrete Mathematics"},
+            {1,  "Calculus 1"},
+            {2,  "Intro to Programming"},
+            {3,  "Linear Algebra"},
+            {4,  "Data Structures"},
+            {5,  "Calculus 2"},
+            {6,  "Probability & Statistics"},
+            {7,  "Algorithms"},
+            {8,  "Computer Architecture"},
+            {9,  "Database Systems"},
+            {10, "Operating Systems"},
+            {11, "Computer Networks"},
+            {12, "Artificial Intelligence"},
+            {13, "Software Engineering"},
+            {14, "Machine Learning"},
+            {15, "Data Mining"},
+            {16, "Project 1"},
+            {17, "Project 2 "}
+    };
+    bool useNames = (g.showName == 1);
+    //kahn
     try {
         vector<int> order = kahn(g);
-        cout << "Kahn: [";
-        for (size_t i = 0; i < order.size(); ++i)
-            cout << order[i] << (i + 1 < order.size() ? ", " : "");
-        cout << "]\n";
+        printOrder("Kahn: ", order, courseNames, useNames);
     }
     catch (const CycleError& e) {
         cout << "Kahn ERROR: " << e.message << "\n";
     }
-    //DFS
+    //dfs
     try {
         vector<int> order = dfsTopo(g);
-        cout << "DFS:  [";
-        for (size_t i = 0; i < order.size(); ++i)
-            cout << order[i] << (i + 1 < order.size() ? ", " : "");
-        cout << "]\n";
+        printOrder("DFS:  ", order, courseNames, useNames);
     }
     catch (const CycleError& e) {
         cout << "DFS  ERROR: " << e.message << "\n";
@@ -113,10 +130,12 @@ void addEdge(Graph& g, int src, int dest)
 Graph readGraph(istream& in) {
     Graph g;
     int n, m;
-    if (!(in >> n >> m)) {
+    int showName;
+    if (!(in >>showName>> n >> m)) {
         g.n = 0;
         return g;
     }
+    g.showName = showName;
     g.n = n;
     g.adj.assign(n, {});
     g.indeg.assign(n, 0);
@@ -127,4 +146,22 @@ Graph readGraph(istream& in) {
     }
     return g;
 } //USED AI TO GENERATE 
+
+
+void printOrder(const string& title, const vector<int>& order, const unordered_map<int, string>& names, bool showName)
+{
+    cout << title << "[";
+    for (int i = 0; i < order.size(); i++) {
+        int id = order[i];
+        if (showName && names.count(id))
+            cout << names.at(id);
+        else
+            cout << id;
+        if(i+1 < order.size())
+        {
+            
+        }
+    }
+    cout << "]\n";
+}
 
