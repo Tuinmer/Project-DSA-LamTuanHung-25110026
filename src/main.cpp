@@ -153,13 +153,13 @@ void printOrder(const string& title, const vector<int>& order, const unordered_m
     cout << title << "[";
     for (int i = 0; i < order.size(); i++) {
         int id = order[i];
-        if (showName && names.count(id))
+        if (showName)
             cout << names.at(id);
         else
             cout << id;
         if(i+1 < order.size())
         {
-            
+            cout<<",";
         }
     }
     cout << "]\n";
