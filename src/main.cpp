@@ -62,7 +62,6 @@ int main()
         cout << "DFS  ERROR: " << e.message << "\n";
     }
     return 0;
-    }
 }
 void initQueue(Queue* q)
 {
@@ -128,5 +127,4 @@ Graph readGraph(istream& in) {
     }
     return g;
 } //USED AI TO GENERATE 
-
 
