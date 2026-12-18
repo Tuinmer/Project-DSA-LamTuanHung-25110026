@@ -157,7 +157,7 @@ void printOrder(const string& title, const vector<int>& order, const unordered_m
     cout << title << "[";
     for (long long unsigned int i = 0; i < order.size(); i++) {
         int id = order[i];
-        if (showName && names.count(id))
+        if (showName)
             cout << names.at(id);
         else
             cout << id;
