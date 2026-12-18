@@ -15,4 +15,13 @@ Task | File |
 | Implemented data structures (Graph, Queue) and Cycle Detection | [main.cpp](src/main.cpp) |
 | Described algorithms, complexity, and designed basic test cases | [docs/week1.md](docs/week1.md), [Test/](Test/) |
 
+### Week 2
+| Task | File |
+| :--- | :--- |
+| Hand-traced Kahn & DFS on `Test/small.txt` | [docs/hand_trace.md](docs/hand_trace.md) |
+| Created 18-course prerequisite graph and enrollment order | [Test/course_prereq.txt](Test/course_prereq.txt) |
+| Added course name display (`showName` flag) | [main.cpp](src/main.cpp) |
+| Created large-scale test and measured runtime | [Test/large.txt](Test/large.txt), [docs/week2.md](docs/week2.md) |
+| Wrote Week 2 report and updated AI usage log | [docs/week2.md](docs/week2.md), [AI_Usage_Log.md](AI_Usage_Log.md) 
+
 *(How to run:`Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
