@@ -24,5 +24,7 @@ Task | File |
 | Added course name display (`showName` flag) | [main.cpp](src/main.cpp)|
 | Created large-scale test and measured runtime | [Test/large.txt](Test/large.txt), [docs/week2.md](docs/week2.md)|
 | Wrote Week 2 report and updated AI usage log | [docs/Week2/week2.md](docs/Week2/week2.md), [docs/Week2/AI_Usage_Log_Week2.md](docs/Week2/AI_Usage_Log_Week2.md)| 
+
+
 *(How to run:`Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
 *(Time check for large test: `Measure-Command { Get-Content Test\large.txt | .\topo.exe }`)*
