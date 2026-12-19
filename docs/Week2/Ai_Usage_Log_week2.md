@@ -20,7 +20,7 @@
 ### 4. Student's Implementation
 - Updated `readGraph` and `printOrder` for `showName`.
 - Created `Test/course_prereq.txt` and verified enrollment orders.
-- Built the 3 source files, ran all tests, measured runtime (0.3908 s), and verified outputs.
+- Built the 3 source files, ran all tests, measured runtime, and verified outputs.
 
 ### 5. Test Results
 - All tests pass (small, cycle, empty, single, allDup, course_prereq, large).

@@ -51,7 +51,8 @@ Initial: all nodes are `1`, `finishOrder = []`.
 | 6 | 5 | Visit `5` → children `2, 0` are already done → finish `5` | `[0, 1, 3, 2, 4, 5]` |
 - No node is revisited while `visiting` (state `2`) → **no cycle**.
 - `finishOrder` = `[0, 1, 3, 2, 4, 5]`
-- Reverse `finishOrder` → **`[5, 4, 2, 3, 1, 0]`**
+- Reverse `finishOrder` for the answer → *`[5, 4, 2, 3, 1, 0]`*
+-**DFS result:** `[5, 4, 2, 3, 1, 0]`
 
 ## 5. Program Output vs. Hand-Trace
 Program Output:
