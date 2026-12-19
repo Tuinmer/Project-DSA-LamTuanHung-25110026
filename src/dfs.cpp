@@ -16,6 +16,7 @@ typedef struct {
 }Stack;
 typedef struct {
     int n;
+    int showName;
     vector<vector<int>> adj;
     vector<int> indeg;
 }Graph;
@@ -51,8 +52,7 @@ vector<int> dfsTopo(const Graph& g)
     vector<int> finishOrder;
     finishOrder.reserve(g.n);
     bool hasCycle = false;
-
-    for (int u = 0; u < g.n; ++u)
+    for (int u = 0; u < g.n; u++)
         if (state[u] == 0)
             dfsUtil(u, g, state, finishOrder, hasCycle);
     if (hasCycle)

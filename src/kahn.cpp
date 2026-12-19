@@ -16,12 +16,14 @@ typedef struct {
 }Stack;
 typedef struct {
     int n;
+    int showName;
     vector<vector<int>> adj;
     vector<int> indeg;
 }Graph;
 struct CycleError {
     string message;
 };
+
 void initQueue(Queue* q);
 void initStack(Stack* s);
 bool isFullQueue(Queue* q);

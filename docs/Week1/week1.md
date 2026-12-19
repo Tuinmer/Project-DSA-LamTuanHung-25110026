@@ -12,11 +12,15 @@ Steps:
 
 **B. DFS with Finish-time Ordering**
 Steps:
-1. Use an array state to mark nodes: 0 (unvisited), 1 (visiting), 2 (visited).
-2. Run DFS from each unvisited node.
-3. If we meet a node that is currently `visiting` (state 1), a cycle is detected.
-4. After visiting all children of a node, mark it as `visited` (state 2) and push it to an array.
-5. Reverse the array at the end to get the correct order.
+1. Use an array `state` to mark nodes: `1` (unvisited/WHITE), `2` (visiting/GRAY), `3` (visited/BLACK).
+2. In `dfsTopo`, loop through all vertices; if `state[u] == 1`, call the recursive helper `dfsUtil(u)` (this also handles disconnected graphs).
+3. In `dfsUtil(u)`, set `state[u] = 2` and check every neighbor `v`:
+   - If `state[v] == 1`, recurse `dfsUtil(v)`.
+   - If `state[v] == 2`, we meet a node currently `visiting` → a cycle is detected (`hasCycle = true`).
+   - If `state[v] == 3`, ignore it.
+4. After visiting all children of `u`, mark it as `visited` (`state[u] = 3`) and push `u` to `finishOrder`.
+5. Reverse `finishOrder` at the end: since children are pushed before parents, reversing gives the correct parent-before-child topological order.
+6. If `hasCycle` is true, throw `CycleError` instead of crashing.
 
 ## 2. Complexity
 
