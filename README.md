@@ -18,10 +18,10 @@ Task | File |
 ### Week 2
 | Task | File |
 | :--- | :--- |
-| Hand-traced Kahn & DFS on `Test/small.txt` | [docs/Week2/hand_trace.md](docs/Week2/hand_trace.md) |
+| Hand-traced Kahn & DFS on `Test/small.txt` | [docs/Week2/hand_trace.md](docs/Week2/hand_trace_smalltxt.md) |
 | Seperate Kahn algorithm, DFS and main to seperate file | [src/](src/)|
 | Created 18-course prerequisite graph and enrollment order | [Test/course_prereq.txt](Test/course_prereq.txt) |
-| Added course name display (`showName` flag) | [main.cpp](src/main.cpp) |
+| Added course name display (`showName` flag) | [main.cpp](src/main.cpp)|
 | Created large-scale test and measured runtime | [Test/large.txt](Test/large.txt), [docs/week2.md](docs/week2.md)|
 | Wrote Week 2 report and updated AI usage log | [docs/Week2/week2.md](docs/Week2/week2.md), [docs/Week2/AI_Usage_Log_Week2.md](docs/Week2/AI_Usage_Log_Week2.md)| 
 
