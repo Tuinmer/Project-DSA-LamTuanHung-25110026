@@ -1,2 +1,0 @@
-Dataset: V=100000, E=500000
-Elapsed time: 0.3907685 seconds

@@ -25,3 +25,4 @@ Task | File |
 | Wrote Week 2 report and updated AI usage log | [docs/week2.md](docs/week2.md), [AI_Usage_Log.md](AI_Usage_Log.md) 
 
 *(How to run:`Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
+*(Time check for large test: `Measure-Command { Get-Content Test\large.txt | .\topo.exe }`)*
