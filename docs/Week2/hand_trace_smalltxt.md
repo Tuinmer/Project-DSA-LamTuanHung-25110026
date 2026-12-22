@@ -24,7 +24,7 @@
 | 4 | `[0, 1]` | 0 | — |
 | 5 | `[2, 0]` | 0 | — |
 **Initial `indeg` array:** `[2, 2, 1, 1, 0, 0]`
----
+
 ## 3. Kahn's Algorithm Hand-Trace (Simplified)
 Initial `indeg = [2, 2, 1, 1, 0, 0]`, initial Queue `= [4, 5]`, `order = []`.
 | Step | Pop `u` | What Happens | `order` after step | Queue after step |
@@ -37,7 +37,7 @@ Initial `indeg = [2, 2, 1, 1, 0, 0]`, initial Queue `= [4, 5]`, `order = []`.
 | 6 | 1 | No outgoing edges → nothing pushed | `[4, 5, 2, 0, 3, 1]` | `[]` |
 - Queue becomes empty and `order.size() = 6 == V` → **no cycle**.
 - **Kahn result:** `[4, 5, 2, 0, 3, 1]`
----
+
 ## 4. DFS Hand-Trace (3 State)
 State rule: `1` = unvisited, `2` = visiting, `3` = finished.  
 Initial: all nodes are `1`, `finishOrder = []`.
