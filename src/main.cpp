@@ -3,8 +3,10 @@
 #include <algorithm>
 #include <string>
 #include <unordered_map>
+#include <chrono>
 #define MAXCOUNT 200000
 using namespace std;
+using namespace std::chrono;
 typedef struct {
     int data[MAXCOUNT];
     int front;
@@ -40,7 +42,10 @@ vector<int> dfsTopo(const Graph& g);
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    auto start_read = high_resolution_clock::now();
     Graph g = readGraph(cin);
+    auto stop_read = high_resolution_clock::now();
+    auto timeRead = duration_cast<microseconds>(stop_read - start_read);
     unordered_map<int, string> courseNames = {
             {0,  "Discrete Mathematics"},
             {1,  "Calculus 1"},
@@ -67,6 +72,7 @@ int main() {
         useNames = true;
     }
     //kahn
+    auto start_kahn = high_resolution_clock::now();
     try {
         vector<int> order = kahn(g);
         printOrder("Kahn: ", order, courseNames, useNames);
@@ -74,7 +80,10 @@ int main() {
     catch (const CycleError& e) {
         cout << "Kahn ERROR: " << e.message << "\n";
     }
+    auto stop_kahn = high_resolution_clock::now();
+    auto timeKahn = duration_cast<microseconds>(stop_kahn - start_kahn);
     //dfs
+    auto start_dfs = high_resolution_clock::now();
     try {
         vector<int> order = dfsTopo(g);
         printOrder("DFS:  ", order, courseNames, useNames);
@@ -82,6 +91,12 @@ int main() {
     catch (const CycleError& e) {
         cout << "DFS  ERROR: " << e.message << "\n";
     }
+    auto stop_dfs = high_resolution_clock::now();
+    auto timeDFS = duration_cast<microseconds>(stop_dfs-start_dfs);
+    cout << "-------Time-----------\n";
+    cout << "Read Graph: " << timeRead.count() << " us\n";
+    cout << "Kahn algorithm: " << timeKahn.count() << " us\n";
+    cout << "DFS algorithm: " << timeDFS.count() << " us\n";
     return 0;
 }
 void initQueue(Queue* q)
@@ -168,4 +183,5 @@ void printOrder(const string& title, const vector<int>& order, const unordered_m
     }
     cout << "]\n";
 }
+
 
