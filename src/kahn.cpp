@@ -34,7 +34,7 @@ vector<int> kahn(const Graph& g)
 {
     vector<int> order;
     vector<int> indeg = g.indeg;
-    Queue q;
+    static Queue q;
     initQueue(&q);
     for (int i = 0;i < g.n;i++)
     {

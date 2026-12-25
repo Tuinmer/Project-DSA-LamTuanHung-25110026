@@ -45,7 +45,7 @@ int main() {
     auto start_read = high_resolution_clock::now();
     Graph g = readGraph(cin);
     auto stop_read = high_resolution_clock::now();
-    auto timeRead = duration_cast<microseconds>(stop_read - start_read);
+    auto timeRead = duration<double,milli>(stop_read - start_read);
     unordered_map<int, string> courseNames = {
             {0,  "Discrete Mathematics"},
             {1,  "Calculus 1"},
@@ -73,40 +73,43 @@ int main() {
     }
     bool dfsPrint = false;
     bool kahnPrint = false;
+    vector<int> orderDfs;
+    vector<int> orderKahn;
     //kahn
     auto start_kahn = high_resolution_clock::now();
     try {
-        vector<int> order = kahn(g);
+        orderKahn = kahn(g);
         kahnPrint = true;
     }
     catch (const CycleError& e) {
         cout << "Kahn ERROR: " << e.message << "\n";
     }
     auto stop_kahn = high_resolution_clock::now();
-    auto timeKahn = duration_cast<microseconds>(stop_kahn - start_kahn);
+    auto timeKahn = duration<double,milli>(stop_kahn - start_kahn);
     //dfs
     auto start_dfs = high_resolution_clock::now();
     try {
-        vector<int> order = dfsTopo(g);
+        orderDfs = dfsTopo(g);
         dfsPrint = true;
     }
     catch (const CycleError& e) {
         cout << "DFS  ERROR: " << e.message << "\n";
     }
+    auto stop_dfs = high_resolution_clock::now();
+    auto timeDFS = duration<double,milli>(stop_dfs-start_dfs);
     if(kahnPrint)
     {
-        printOrder("Kahn:  ", order, courseNames, useNames);
+        printOrder("Kahn:  ", orderKahn, courseNames, useNames);
     }
     if(dfsPrint)
     {
-        printOrder("DFS:  ", order, courseNames, useNames);
+        printOrder("DFS:  ", orderDfs, courseNames, useNames);
     }
-    auto stop_dfs = high_resolution_clock::now();
-    auto timeDFS = duration_cast<microseconds>(stop_dfs-start_dfs);
+    
     cout << "-------Time-----------\n";
-    cout << "Read Graph: " << timeRead.count() << " us\n";
-    cout << "Kahn algorithm: " << timeKahn.count() << " us\n";
-    cout << "DFS algorithm: " << timeDFS.count() << " us\n";
+    cout << "Read Graph: " << timeRead.count() << " ms\n";
+    cout << "Kahn algorithm: " << timeKahn.count() << " ms\n";
+    cout << "DFS algorithm: " << timeDFS.count() << " ms\n";
     return 0;
 }
 void initQueue(Queue* q)
