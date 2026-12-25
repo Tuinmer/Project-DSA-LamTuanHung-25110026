@@ -51,6 +51,5 @@ Checking all 6 edges (`4->0`, `4->1`, `5->0`, `5->2`, `2->3`, `3->1`),both outpu
 | 7 | `large.txt` | 100,000 | 500,000 | 124.53 | 4.4845 | 4.4098 | Valid order |
 **Observations:**
 - On `Test/large.txt` (100,000 vertices, 500,000 edges), Kahn takes **4.4845 ms** and DFS takes **4.4098 ms**. Both are almost equal and scale linearly with `V + E`, confirming the `O(V + E)` complexity.
-- `Read Graph` takes **124.53 ms**, much larger than the algorithms because it parses 500,000 input lines using `cin` and builds adjacency lists dynamically.
 - On `Test/small.txt`, both algorithms finish in less than 0.001 ms, matching the hand-trace result.
 - On `Test/cycle.txt`, DFS detects the cycle slightly earlier (0.0060 ms) because it stops upon encountering a visiting/GRAY node, while Kahn processes remaining nodes before checking `order.size() != V`.
