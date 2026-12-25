@@ -1,7 +1,7 @@
 # Week 3 Report:
 
 ## 1.Why Kahn and DFS produce difference but both valid ordering
-A directed acrylic graph can have multiple valid topological orders. As long as in every edge `u->v` there is already a `u` in the sort before `v`, this mean that no matter the order of the topological sort if this happend then the order is valid. The reason for both the Kahn and DFS algorithm to produce difference order, is because both of them have difference principle that they follow so they produce difference order.
+A directed acrylic graph can have multiple valid topological orders. As long as in every edge `u->v` there is already a `u` in the sort before `v`, this mean that no matter the order of the topological sort if this happend then the order is valid. The reason for both the Kahn and DFS algorithm to produce difference order, is because both of them have difference approaches that they follow so they produce difference order: with kahn using a FIFO approach with queue while DFS uses recursion which act like a stack LIFO reverses the finish order at the end.
 
 Using `Test/small.txt`:
 Edges are `5->2`, `5->0`, `4->0`, `4->1`, `2->3`, `3->1`.
