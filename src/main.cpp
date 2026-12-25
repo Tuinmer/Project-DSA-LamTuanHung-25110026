@@ -71,11 +71,13 @@ int main() {
     {
         useNames = true;
     }
+    bool dfsPrint = false;
+    bool kahnPrint = false;
     //kahn
     auto start_kahn = high_resolution_clock::now();
     try {
         vector<int> order = kahn(g);
-        printOrder("Kahn: ", order, courseNames, useNames);
+        kahnPrint = true;
     }
     catch (const CycleError& e) {
         cout << "Kahn ERROR: " << e.message << "\n";
@@ -86,10 +88,18 @@ int main() {
     auto start_dfs = high_resolution_clock::now();
     try {
         vector<int> order = dfsTopo(g);
-        printOrder("DFS:  ", order, courseNames, useNames);
+        dfsPrint = true;
     }
     catch (const CycleError& e) {
         cout << "DFS  ERROR: " << e.message << "\n";
+    }
+    if(kahnPrint)
+    {
+        printOrder("Kahn:  ", order, courseNames, useNames);
+    }
+    if(dfsPrint)
+    {
+        printOrder("DFS:  ", order, courseNames, useNames);
     }
     auto stop_dfs = high_resolution_clock::now();
     auto timeDFS = duration_cast<microseconds>(stop_dfs-start_dfs);
