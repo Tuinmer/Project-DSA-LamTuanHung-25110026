@@ -38,3 +38,19 @@ Initial: all nodes are `1`, `finishOrder = []`.
 
 ## Why both are valid:
 Checking all 6 edges (`4->0`, `4->1`, `5->0`, `5->2`, `2->3`, `3->1`),both outputs satisfy every constraint: `4` is always before `0` and `1`; `5` is always before `0` and `2`; `2` is always before `3`; `3` is always before `1` . Therefore, both Kahn and DFS produce valid topological orders. The only difference is the swapping of independent vertices like `4` and `5`.
+
+## 2. Updated Test Results
+| No. | Test | V | E | Read Graph (ms) | Kahn (ms) | DFS (ms) | Output / Result |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| 1 | `small.txt` | 6 | 6 | 0.0623 | 0.0009 | 0.0003 | Kahn: `[4, 5, 2, 0, 3, 1]`, DFS `[5, 4, 2, 3, 1, 0]` |
+| 2 | `cycle.txt` | 4 | 4 | 0.0641 | 0.0794 | 0.0060 | Output:`CycleError`|
+| 3 | `empty.txt` | 0 | 0 | 0.0518 | 0.0001 | 0.0001 | Kahn:`[]`,DFS: `[]` |
+| 4 | `single.txt` | 1 | 0 | 0.0558 | 0.0006 | 0.0003 | Kahn:`[0]`,DFS: `[0]` |
+| 5 | `allDup.txt` | 4 | 15 | 0.0533 | 0.0007 | 0.0003 | Kahn:`[0, 1, 2, 3]`,DFS: `[0, 1, 2, 3]` |
+| 6 | `course_prereq.txt` | 18 | 26 | 0.0539 | 0.0012 | 0.0006 | Valid order |
+| 7 | `large.txt` | 100,000 | 500,000 | 124.53 | 4.4845 | 4.4098 | Valid order |
+**Observations:**
+- On `Test/large.txt` (100,000 vertices, 500,000 edges), Kahn takes **4.4845 ms** and DFS takes **4.4098 ms**. Both are almost equal and scale linearly with `V + E`, confirming the `O(V + E)` complexity.
+- `Read Graph` takes **124.53 ms**, much larger than the algorithms because it parses 500,000 input lines using `cin` and builds adjacency lists dynamically.
+- On `Test/small.txt`, both algorithms finish in less than 0.001 ms, matching the hand-trace result.
+- On `Test/cycle.txt`, DFS detects the cycle slightly earlier (0.0060 ms) because it stops upon encountering a visiting/GRAY node, while Kahn processes remaining nodes before checking `order.size() != V`.
