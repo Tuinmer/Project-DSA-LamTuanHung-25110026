@@ -31,8 +31,8 @@ Task | File |
 | Added Week 2 actual hours, Week 3 plan and week3 actual hour |[docs/Week3/planning.md](docs/Week3/planning.md) |
 | Separated timing measurement for Read Graph, Kahn, and DFS in milliseconds and optimize kahn for more accurate measurement | [main.cpp](src/main.cpp), [kahn.cpp](src/kahn.cpp) |
 | Wrote explanation and hand-trace for why Kahn and DFS produce different orders | [docs/Week3/week3.md](docs/Week3/week3.md) |
-| Updated test evidence and large-scale benchmark output | [docs/test_evidence.txt](docs/test_evidence.txt), [docs/Week3/week3_report.md](docs/Week3/week3_report.md) |
-| Updated build/run instructions and Week 3 AI usage log | [README.md](README.md), [docs/Week3/AI_Usage_Log_Week3.md](docs/Week3/AI_Usage_Log_Week3.md) |
+| Updated test evidence and large-scale benchmark output | [docs/test_evidence.txt](docs/test_evidence.txt), [docs/Week3/week3.md](docs/Week3/week3.md) |
+| Updated build/run instructions and Week 3 AI usage log | [docs/Week3/Ai_Usage_Log_week3.md](docs/Week3/Ai_Usage_Log_week3.md) |
 
 *(How to run:`Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
 *(Time check for large test: `Measure-Command { Get-Content Test\large.txt | .\topo.exe }`)*
