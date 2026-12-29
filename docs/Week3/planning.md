@@ -16,7 +16,7 @@
 - Day 4: Update `README.md` and `AI_Usage_Log_Week3.md`.
 
 ## 3. Actual Hours Spent in Week 3
-Total: **9 hours**
+Total: **11 hours**
 - Separating the timing measurement for Read Graph, Kahn, and DFS, and changing the display to milliseconds (`chrono` with `duration<double, milli>`): 2.5 hours
 - Fixing timing issues: fixing minor bug that make the time wrong like moving `stop_dfs` before `printOrder`, optimizing Kahn Queue allocation (created once at program start instead of inside `kahn()`)`: 2.5 hours
 - Writing explanation for why Kahn and DFS produce different (but both valid) orders on `Test/small.txt`: 2 hours
