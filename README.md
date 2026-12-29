@@ -13,7 +13,7 @@ Task | File |
 |Implemented Kahn's Algorithm (BFS + In-degree) | [main.cpp](src/main.cpp) |
 | Implemented DFS Algorithm (Finish-time ordering) | [main.cpp](src/main.cpp) |
 | Implemented data structures (Graph, Queue) and Cycle Detection | [main.cpp](src/main.cpp) |
-| Described algorithms, complexity, and designed basic test cases | [docs/week1.md](docs/week1.md), [Test/](Test/) |
+| Described algorithms, complexity, and designed basic test cases | [docs/Week1/week1.md](docs/Week1/week1.md), [Test/](Test/) |
 
 ### Week 2
 | Task | File |
@@ -28,7 +28,7 @@ Task | File |
 ### Week 3
 | Task | File |
 | :--- | :--- |
-| Added Week 2 actual hours, Week 3 plan and week3 actual hour | [docs/Week3/week3_report.md](docs/Week3/planning.md) |
+| Added Week 2 actual hours, Week 3 plan and week3 actual hour | [docs/Week3/week3_report.md](docs/Week3/week3_report.md), [docs/Week3/planning.md](docs/Week3/planning.md) |
 | Separated timing measurement for Read Graph, Kahn, and DFS in milliseconds and optimize kahn for more accurate measurement | [main.cpp](src/main.cpp), [kahn.cpp](src/kahn.cpp) |
 | Wrote explanation and hand-trace for why Kahn and DFS produce different orders | [docs/Week3/week3_report.md](docs/Week3/week3.md) |
 | Updated test evidence and large-scale benchmark output | [docs/test_evidence.txt](docs/test_evidence.txt), [docs/Week3/week3_report.md](docs/Week3/planning.md) |
