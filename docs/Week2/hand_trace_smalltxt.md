@@ -39,8 +39,8 @@ Initial `indeg = [2, 2, 1, 1, 0, 0]`, initial Queue `= [4, 5]`, `order = []`.
 - **Kahn result:** `[4, 5, 2, 0, 3, 1]`
 
 ## 4. DFS Hand-Trace (3 State)
-State rule: `1` = unvisited, `2` = visiting, `3` = finished.  
-Initial: all nodes are `1`, `finishOrder = []`.
+State rule: `0` = unvisited, `1` = visiting, `2` = finished.  
+Initial: all nodes are `0`, `finishOrder = []`.
 | Step | Start Node | Path & What Happens | `finishOrder` after step |
 | :---: | :---: | :--- | :--- |
 | 1 | 0 | Visit `0` → no children → mark `0` done | `[0]` |
