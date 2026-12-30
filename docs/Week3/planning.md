@@ -22,3 +22,4 @@ Total: **11 hours**
 - Writing explanation for why Kahn and DFS produce different (but both valid) orders on `Test/small.txt`: 2 hours
 - Re-running all 7 tests (`small`, `cycle`, `empty`, `single`, `allDup`, `course_prereq`, `large`), recording the updated timing tables, and updating `docs/test_evidence.txt` and `docs/large_output.txt`: 1 hours
 - Writing the Week 3 report, AI Usage Log Week 3, updating `README.md`, and committing changes daily: 3 hours
+
