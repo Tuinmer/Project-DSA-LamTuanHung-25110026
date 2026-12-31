@@ -111,7 +111,6 @@ Initial `indeg = [2, 2, 1, 1, 0, 0]`, initial Queue `= [4, 5]`, `order = []`.
 - **Kahn result:** `[4, 5, 2, 0, 3, 1]`
 
 ### 4.4. DFS Hand-Trace (3 State)
-## 4. DFS Hand-Trace (3 State)
 State rule: `0` = unvisited, `1` = visiting, `2` = finished.  
 
 Initial: all nodes are `0`, `finishOrder = []`.
@@ -170,3 +169,18 @@ Instead of crashing, the program successfully catches the error and prints a cle
 - On `Test/small.txt`, both algorithms finish in less than 0.001 ms, matching the hand-trace result.
 
 An Adjacency Matrix would require O(V²) memory (~40 GB), so Adjacency List is used.
+
+## 7. Limitation and future plan
+
+- The Queue currently is limited to 200,000 elements. If a queue contains more elements than this, a queue overflow would occur, thus providing an incorrect cycle detection result.
+- DFS uses recursion which mean, when working with graphs containing long dependency chains, may cause a stack overflow.
+- The showName method currently works only with 18 predetermined courses. This will require editing the source code if we add more courses.
+- This program assumes that the input file has the correct format and all vertex IDs fall into the valid range. In case of invalid input, the program can crash.
+
+## 8. Changes I would have made with 2 more weeks:
+
+If I have another 2 weeks I would like to work with this code longer in order to improve how it deals with big graphs and unexpected inputs in the future. Additionally, I would also run more diverse test cases to observe how both algorithms work in different conditions.
+
+## 9. Hardest part of this project:
+
+The most difficult part of this project was the measurement of the algorithm's execution time. Initially, measuring algorithm times included all processes like reading the graph and showing the output. This made it difficult to compare the two algorithms.
