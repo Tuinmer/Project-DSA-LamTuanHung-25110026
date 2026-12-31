@@ -1,12 +1,16 @@
 # Topological Sort and Dependency Resolution
 
-**Final Project Report · DASA240179E_01FIE**
+# Final Project Report 
 
-| Student | Student ID | Supervisor |
+| Student | Student ID | 
 |---|---|---|
-| Lâm Tuấn Hưng | 25110026 | Huỳnh Xuân Phụng |
+| Lâm Tuấn Hưng | 25110026 | 
 
-**Reference** — Donald E. Knuth, *The Art of Computer Programming*, Vol. 1, Section 2.2.3, topological sorting of partial orders.
+## Problem Restatement
+
+In a university curriculum, some courses require students to complete other courses before they can enroll in them. For example, students must complete Data Structures before taking Algorithms.
+
+The main objective of this project is to implement Kahn's algorithm and DFS to find a valid enrollment order for 18 courses based on their prerequisites. Both algorithms must also be able to detect circular dependencies, report an error when no valid order exists and explain why different topological orders can still be valid.
 
 ## 1. Algorithms
 
@@ -22,13 +26,13 @@ Steps:
 
 **B. DFS with Finish-time Ordering**
 Steps:
-1. Use an array `state` to mark nodes: `1` (unvisited/WHITE), `2` (visiting/GRAY), `3` (visited/BLACK).
-2. In `dfsTopo`, loop through all vertices; if `state[u] == 1`, call the recursive helper `dfsUtil(u)` (this also handles disconnected graphs).
+1. Use an array `state` to mark nodes: `0` (unvisited/WHITE), `1` (visiting/GRAY), `2` (visited/BLACK).
+2. In `dfsTopo`, loop through all vertices; if `state[u] == 0`, call the recursive helper `dfsUtil(u)` (this also handles disconnected graphs).
 3. In `dfsUtil(u)`, set `state[u] = 2` and check every neighbor `v`:
-   - If `state[v] == 1`, recurse `dfsUtil(v)`.
-   - If `state[v] == 2`, we meet a node currently `visiting` → a cycle is detected (`hasCycle = true`).
-   - If `state[v] == 3`, ignore it.
-4. After visiting all children of `u`, mark it as `visited` (`state[u] = 3`) and push `u` to `finishOrder`.
+   - If `state[v] == 0`, recurse `dfsUtil(v)`.
+   - If `state[v] == 1`, we meet a node currently `visiting` → a cycle is detected (`hasCycle = true`).
+   - If `state[v] == 2`, ignore it.
+4. After visiting all children of `u`, mark it as `visited` (`state[u] = 2`) and push `u` to `finishOrder`.
 5. Reverse `finishOrder` at the end: since children are pushed before parents, reversing gives the correct parent-before-child topological order.
 6. If `hasCycle` is true, throw `CycleError` instead of crashing.
 
