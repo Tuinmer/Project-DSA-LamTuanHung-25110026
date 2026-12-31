@@ -28,7 +28,7 @@ Steps:
 Steps:
 1. Use an array `state` to mark nodes: `0` (unvisited/WHITE), `1` (visiting/GRAY), `2` (visited/BLACK).
 2. In `dfsTopo`, loop through all vertices; if `state[u] == 0`, call the recursive helper `dfsUtil(u)` (this also handles disconnected graphs).
-3. In `dfsUtil(u)`, set `state[u] = 2` and check every neighbor `v`:
+3. In `dfsUtil(u)`, set `state[u] = 1` and check every neighbor `v`:
    - If `state[v] == 0`, recurse `dfsUtil(v)`.
    - If `state[v] == 1`, we meet a node currently `visiting` → a cycle is detected (`hasCycle = true`).
    - If `state[v] == 2`, ignore it.
@@ -53,7 +53,8 @@ The project applies topological sort to a realistic 18-course Computer Science c
 1. Nodes 0..17 represent courses; directed edges `u -> v` mean course `u` must be taken before course `v`.
 2. Input line 1 uses flag `showName = 1` to print course names instead of numeric IDs.
 3. Core dependency branches:
-   - Foundation: `0, 1, 2, 3` -> `4 (Data Structures)` -> `7 (Algorithms)`, `9 (Database Systems)`, `10 (Operating Systems)`, `13 (Software Engineering)`.
+   - Foundation courses: `0, 1, 2, 3` (all have an in-degree of zero).
+   - Data structure: `0,2` -> `4 (Data Structures)` -> `7 (Algorithms)`, `9 (Database Systems)`, `10 (Operating Systems)`, `13 (Software Engineering)`.
    - AI/ML branch: `6 (Probability & Statistics)` + `7 (Algorithms)` -> `12 (Artificial Intelligence)` -> `14 (Machine Learning)` -> `15 (Data Mining)`.
    - Thesis branch: `11 (Networks)`, `14 (ML)`, `16 (Project 1)` -> `17 (Project 2)`.
 
@@ -122,7 +123,7 @@ Initial: all nodes are `0`, `finishOrder = []`.
 | 4 | 3 | `3` is already done → skip | `[0, 1, 3, 2]` |
 | 5 | 4 | Visit `4` → children `0, 1` are already done → finish `4` | `[0, 1, 3, 2, 4]` |
 | 6 | 5 | Visit `5` → children `2, 0` are already done → finish `5` | `[0, 1, 3, 2, 4, 5]` |
-- No node is revisited while `visiting` (state `2`) → **no cycle**.
+- No node is revisited while `visiting` (state `1`) → **no cycle**.
 - `finishOrder` = `[0, 1, 3, 2, 4, 5]`
 - Reverse `finishOrder` for the answer → *`[5, 4, 2, 3, 1, 0]`*
 -**DFS result:** `[5, 4, 2, 3, 1, 0]`
