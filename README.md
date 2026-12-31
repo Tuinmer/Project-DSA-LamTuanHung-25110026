@@ -34,5 +34,12 @@ Task | File |
 | Updated test evidence and large-scale benchmark output | [docs/test_evidence.txt](docs/test_evidence.txt), [docs/Week3/week3.md](docs/Week3/week3.md) |
 | Updated build/run instructions and Week 3 AI usage log | [docs/Week3/Ai_Usage_Log_week3.md](docs/Week3/Ai_Usage_Log_week3.md), [README.MD](README.md) |
 
+### Week 4
+
+| Task | File |
+| :--- | :--- |
+| Completed final report | [Final Report](docs/Week4/final_report.md) |
+| Completed self-reflection | [Self Reflection](docs/Week4/self_reflection.md) |
+
 *(How to run:`Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
 *(Time check for large test: `Measure-Command { Get-Content Test\large.txt | .\topo.exe }`)*
