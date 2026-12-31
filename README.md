@@ -40,6 +40,7 @@ Task | File |
 | :--- | :--- |
 | Completed final report | [Final Report](docs/Week4/final_report.md) |
 | Completed self-reflection | [Self Reflection](docs/Week4/self_reflection.md) |
+| Added Week 4 planning and actual hours spent on the project | [Planning](docs/Week4/planning.md) |
 
 *(How to build: g++ -std=c++17 -O2 src/main.cpp src/kahn.cpp src/dfs.cpp -o topo.exe)*
 *(How to run:`Get-Content Test\small.txt | .\topo.exe`) (for other test change small.txt into cycle.txt, empty.txt or others)*
